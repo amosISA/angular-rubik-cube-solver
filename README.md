@@ -51,4 +51,38 @@ This application is a showcase of advanced web development techniques, including
 - **Language:** TypeScript
 - **3D Rendering:** CSS 3D Transforms
 
-This project demonstrates how to build a complex, interactive, and high-performance web application using the latest features of Angular and modern web standards.
+## Development
+
+This project is set up to run locally without any external dependencies besides Node.js.
+
+### Prerequisites
+
+Make sure you have [Node.js](https://nodejs.org/) (version 18 or higher) installed on your system.
+
+### Installation
+
+Clone the repository and install the dependencies using npm:
+
+```bash
+git clone <repository-url>
+cd <repository-folder>
+npm install
+```
+
+### Development Server
+
+To start a local development server with live reloading, run the following command. The application will be available at `http://localhost:8000`.
+
+```bash
+npm start
+```
+
+### Building for Production
+
+To create a production-ready, optimized build of the application, run:
+
+```bash
+npm run build
+```
+
+This will generate a single `index.js` file in the root directory. You can then deploy the `index.html`, `index.js`, and any other static assets to your web host. For GitHub Pages, you can simply push the contents of the root directory to your `gh-pages` branch.

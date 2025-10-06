@@ -1,27 +1,21 @@
 {
-  "name": "angular-rubik's-cube-solver",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "name": "angular-rubiks-cube-solver",
+  "version": "1.0.0",
+  "description": "An interactive Rubik's Cube solver application built with Angular.",
+  "main": "index.js",
   "scripts": {
-    "dev": "ng serve",
-    "build": "ng build",
-    "preview": "ng serve --configuration=production"
+    "start": "esbuild src/main.ts --bundle --outfile=index.js --format=esm --platform=browser --servedir=. --watch",
+    "build": "esbuild src/main.ts --bundle --outfile=index.js --format=esm --platform=browser --minify"
   },
   "dependencies": {
-    "rxjs": "^7.8.2",
-    "@angular/core": "^20.3.0",
-    "@angular/common": "^20.3.0",
-    "@angular/platform-browser": "^20.3.0",
-    "@angular/compiler": "^20.3.0",
-    "@angular/build": "^20.3.0",
-    "@angular/cli": "^20.3.0",
-    "@angular/compiler-cli": "^20.3.0",
-    "tailwindcss": "latest"
+    "@angular/common": "^20.3.3",
+    "@angular/compiler": "^20.3.3",
+    "@angular/core": "^20.3.3",
+    "@angular/platform-browser": "^20.3.3",
+    "rxjs": "^7.8.1"
   },
   "devDependencies": {
-    "@types/node": "^22.14.0",
-    "typescript": "~5.8.2",
-    "vite": "^6.2.0"
+    "esbuild": "^0.23.0",
+    "typescript": "^5.5.3"
   }
 }
