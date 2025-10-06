@@ -1,0 +1,148 @@
+<main class="container mx-auto p-4 sm:p-6 lg:p-8">
+  <header class="text-center mb-6">
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-600">
+      Angular Rubik's Cube Solver
+    </h1>
+    <p class="mt-2 text-lg text-gray-400">An Interactive {{ cubeSize() }}x{{ cubeSize() }} Cube Solving Experience</p>
+  </header>
+
+  <!-- Tabs -->
+  <div class="mb-6">
+    <div class="border-b border-gray-700">
+      <nav class="-mb-px flex space-x-6" aria-label="Tabs">
+        <button
+          (click)="selectTab('manual')"
+          [class]="'whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm transition-colors ' + (activeTab() === 'manual' ? 'border-cyan-500 text-cyan-400' : 'border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500')"
+        >
+          Manual Entry
+        </button>
+        <button
+          (click)="selectTab('photo')"
+          [class]="'whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm transition-colors ' + (activeTab() === 'photo' ? 'border-cyan-500 text-cyan-400' : 'border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500')"
+        >
+          Photo Upload
+        </button>
+        <button
+          (click)="selectTab('camera')"
+          [class]="'whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm transition-colors ' + (activeTab() === 'camera' ? 'border-cyan-500 text-cyan-400' : 'border-transparent text-gray-400 hover:text-gray-200 hover:border-gray-500')"
+        >
+          Camera Capture
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <!-- Left Panel: Input & Controls -->
+    <div class="flex flex-col gap-6">
+      <!-- Tab Content Panel -->
+      <div class="bg-gray-800 rounded-lg shadow-lg">
+        @switch (activeTab()) {
+          @case ('manual') {
+            <h3 class="text-xl font-bold p-4 text-center text-cyan-400 border-b border-gray-700">Manual Cube Entry</h3>
+            <app-manual-entry></app-manual-entry>
+          }
+          @case ('photo') {
+            <h3 class="text-xl font-bold p-4 text-center text-cyan-400 border-b border-gray-700">Scan via Photo Upload</h3>
+            <app-photo-upload></app-photo-upload>
+          }
+          @case ('camera') {
+            <h3 class="text-xl font-bold p-4 text-center text-cyan-400 border-b border-gray-700">Scan via Camera</h3>
+            <app-camera-capture></app-camera-capture>
+          }
+        }
+      </div>
+      
+      <!-- Settings Panel -->
+      <div class="bg-gray-800 rounded-lg shadow-lg p-4">
+        <h3 class="text-xl font-bold mb-4 text-cyan-400">Settings</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="size" class="block text-sm font-medium text-gray-300 mb-2">Cube Size</label>
+            <select 
+              id="size" 
+              (change)="onSizeChange($event)"
+              class="block w-full bg-gray-700 border border-gray-600 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-cyan-500 focus:border-cyan-500 sm:text-sm">
+              @for(size of availableSizes; track size.id) {
+                <option [value]="size.id" [selected]="size.id === cubeSize()">
+                  {{ size.name }}
+                </option>
+              }
+            </select>
+          </div>
+          <div>
+            <label for="algorithm" class="block text-sm font-medium text-gray-300 mb-2">Algorithm</label>
+            <select 
+              id="algorithm" 
+              (change)="onAlgorithmChange($event)"
+              class="block w-full bg-gray-700 border border-gray-600 text-white rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-cyan-500 focus:border-cyan-500 sm:text-sm">
+              @for(algo of availableAlgorithms; track algo.id) {
+                <option [value]="algo.id" [selected]="algo.id === selectedAlgorithm()">
+                  {{ algo.name }}
+                </option>
+              }
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Panel -->
+      <div class="bg-gray-800 rounded-lg shadow-lg p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-gray-300 text-center sm:text-left">Ready to see the magic?</p>
+        <div class="flex gap-4">
+          <button (click)="resetCubeState()" class="px-6 py-2 font-semibold text-white bg-gray-600 hover:bg-gray-500 rounded-md shadow-md transition-all duration-200">
+            Reset
+          </button>
+          <button (click)="solveCube()" [disabled]="isSolving()" class="px-6 py-2 font-semibold text-gray-900 bg-cyan-400 hover:bg-cyan-300 rounded-md shadow-md transition-all duration-200 disabled:bg-cyan-700 disabled:cursor-not-allowed">
+            @if (isSolving()) {
+              <span class="flex items-center">
+                <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Solving...
+              </span>
+            } @else {
+              <span>Solve Cube</span>
+            }
+          </button>
+        </div>
+      </div>
+
+      <!-- Solution Panel -->
+      @if (validationResult(); as vr) {
+        <div 
+          [class]="'p-4 rounded-lg shadow-inner ' + (vr.isValid ? 'bg-green-900/50' : 'bg-red-900/50')">
+          <p [class]="'font-bold ' + (vr.isValid ? 'text-green-300' : 'text-red-300')">
+            {{ vr.isValid ? 'Validation Passed' : 'Validation Failed' }}
+          </p>
+          <p class="text-sm text-gray-300 mt-1">{{ vr.message }}</p>
+          
+          @if (solution(); as steps) {
+            <div class="mt-4">
+              <h4 class="text-lg font-bold text-cyan-300 mb-2">Solution Steps: ({{selectedAlgorithm()}})</h4>
+              <div class="p-3 bg-gray-900/50 rounded-md font-mono text-base text-yellow-300 flex flex-wrap gap-x-3 gap-y-1">
+                @for (step of steps; track $index) {
+                  <span>{{ step }}</span>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Right Panel: 3D Visualizer -->
+    <div class="bg-gray-800 rounded-lg shadow-lg p-4 min-h-[400px] lg:min-h-[550px] flex flex-col items-center justify-center sticky top-8">
+      <h3 class="text-xl font-bold mb-4 text-center text-cyan-400">3D Visualizer</h3>
+      <p class="text-sm text-gray-400 mb-4 text-center">Click and drag the cube to rotate.</p>
+      <div class="w-full flex-1">
+        <app-cube-visualizer [state]="cubeState()"></app-cube-visualizer>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center mt-12 text-gray-500 text-sm">
+    <p>Built with Angular, Signals, and Tailwind CSS.</p>
+  </footer>
+</main>

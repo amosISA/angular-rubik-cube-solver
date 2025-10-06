@@ -1,0 +1,52 @@
+<div class="p-4">
+  <p class="text-sm text-center text-gray-400 mb-4">Upload one photo for each face of the cube.</p>
+  <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+    @for(face of faces; track face) {
+      <div class="relative group">
+        <label 
+          [for]="'file-upload-' + face" 
+          class="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-600 border-dashed rounded-lg cursor-pointer bg-gray-700/50 hover:bg-gray-700/80 transition-colors"
+        >
+          @if (faceImages()[face]; as imageUrl) {
+            <img [src]="imageUrl" alt="Preview of face {{face}}" class="absolute inset-0 w-full h-full object-cover rounded-lg">
+            <div class="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+               <span class="text-white text-sm">Change Image</span>
+            </div>
+          } @else {
+            <div class="flex flex-col items-center justify-center pt-5 pb-6">
+              <span class="text-3xl font-bold text-cyan-400">{{face}}</span>
+              <p class="text-xs text-gray-400">Click to upload</p>
+            </div>
+          }
+          <input [id]="'file-upload-' + face" type="file" class="hidden" (change)="onFileSelected($event, face)" accept="image/*">
+        </label>
+         @if (faceImages()[face]) {
+            <button 
+                (click)="removeImage(face)"
+                class="absolute -top-2 -right-2 bg-red-600 text-white rounded-full h-6 w-6 flex items-center justify-center text-xs opacity-0 group-hover:opacity-100 transition-opacity"
+                aria-label="Remove image for face {{face}}"
+            >
+                X
+            </button>
+         }
+      </div>
+    }
+  </div>
+  
+  <div class="mt-6 flex flex-col items-center">
+    <button 
+      (click)="processImages()"
+      [disabled]="!allFacesUploaded() || isProcessing()"
+      class="px-6 py-2 font-semibold text-gray-900 bg-cyan-400 hover:bg-cyan-300 rounded-md shadow-md transition-all duration-200 disabled:bg-gray-600 disabled:text-gray-400 disabled:cursor-not-allowed"
+    >
+      @if (isProcessing()) {
+        <span>Processing...</span>
+      } @else {
+        <span>Process Images</span>
+      }
+    </button>
+    @if (processingStatus()) {
+        <p class="mt-2 text-sm text-green-400">{{ processingStatus() }}</p>
+    }
+  </div>
+</div>

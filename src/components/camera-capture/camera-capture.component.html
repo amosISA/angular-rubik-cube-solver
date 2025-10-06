@@ -1,0 +1,63 @@
+<div class="p-4 flex flex-col items-center">
+  @if (cameraError()) {
+    <div class="p-4 rounded-md bg-red-900/50 text-red-300">{{ cameraError() }}</div>
+  } @else {
+    <div class="relative w-full max-w-md mb-4 border-2 border-gray-600 rounded-lg overflow-hidden">
+      <video #video autoplay playsinline class="w-full h-auto"></video>
+      <!-- Alignment overlay -->
+      <div class="absolute inset-0 grid grid-cols-3 grid-rows-3 gap-1 p-4">
+        @for (_ of [0,1,2,3,4,5,6,7,8]; track _) {
+          <div class="border border-cyan-400/30 rounded-sm"></div>
+        }
+      </div>
+      <canvas #canvas class="hidden"></canvas>
+    </div>
+
+    <div class="mb-4 text-center">
+      <p class="text-lg">Capturing face: <span class="font-bold text-cyan-400">{{ currentFace() }}</span></p>
+    </div>
+
+    <button 
+      (click)="captureFace()"
+      [disabled]="allFacesCaptured()"
+      class="px-8 py-3 mb-6 font-bold text-gray-900 bg-cyan-400 rounded-full shadow-lg hover:bg-cyan-300 transition disabled:bg-gray-600 disabled:cursor-not-allowed">
+      Capture
+    </button>
+    
+    <div class="w-full">
+        <h4 class="text-sm font-semibold mb-2 text-center">Captured Faces ({{ allFacesCaptured() ? '6' : currentFaceIndex() }}/6)</h4>
+        <div class="grid grid-cols-6 gap-2">
+            @for (face of faces; track face; let i = $index) {
+                <div class="aspect-square">
+                     @if (capturedImages()[face]; as imageUrl) {
+                        <button (click)="selectFaceToRecapture(i)" class="w-full h-full rounded-md overflow-hidden ring-2" [class]="i === currentFaceIndex() ? 'ring-cyan-400' : 'ring-transparent'">
+                           <img [src]="imageUrl" alt="Capture of face {{face}}" class="w-full h-full object-cover">
+                        </button>
+                     } @else {
+                        <div class="w-full h-full rounded-md flex items-center justify-center font-bold" [class]="i === currentFaceIndex() ? 'bg-gray-600' : 'bg-gray-700/50'">
+                            {{ face }}
+                        </div>
+                     }
+                </div>
+            }
+        </div>
+    </div>
+    
+    <div class="mt-6 flex flex-col items-center">
+      <button 
+        (click)="processCaptures()"
+        [disabled]="!allFacesCaptured() || isProcessing()"
+        class="px-6 py-2 font-semibold text-gray-900 bg-green-500 hover:bg-green-400 rounded-md shadow-md transition-all duration-200 disabled:bg-gray-600 disabled:text-gray-400 disabled:cursor-not-allowed"
+      >
+        @if (isProcessing()) {
+          <span>Processing...</span>
+        } @else {
+          <span>Process Captures</span>
+        }
+      </button>
+      @if (processingStatus()) {
+          <p class="mt-2 text-sm text-green-400">{{ processingStatus() }}</p>
+      }
+    </div>
+  }
+</div>

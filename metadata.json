@@ -1,0 +1,7 @@
+{
+  "name": "Angular Rubik's Cube Solver",
+  "description": "An interactive Rubik's Cube solver application built with Angular. It features a 3D cube visualizer, manual color entry, and a solving engine to display the solution steps. This app demonstrates advanced CSS 3D transforms and modern Angular state management with signals.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

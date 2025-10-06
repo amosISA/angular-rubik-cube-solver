@@ -1,0 +1,39 @@
+<!-- Color Palette -->
+<div class="mb-6">
+  <p class="text-sm font-semibold mb-2 text-center">Select a color to paint:</p>
+  <div class="flex justify-center items-center gap-2">
+    @for (color of colors; track color) {
+      <button
+        (click)="selectColor(color)"
+        [class]="'w-10 h-10 rounded-full border-2 transition-transform duration-200 ' + colorMap[color] + (selectedColor() === color ? ' border-cyan-400 scale-110' : ' border-gray-600 hover:scale-105')"
+        [attr.aria-label]="'Select color ' + color"
+      ></button>
+    }
+  </div>
+</div>
+
+<!-- Face Grids -->
+<div class="grid grid-cols-4 grid-rows-3 gap-2 scale-90 md:scale-100">
+  @for(faceName of faces; track faceName) {
+    <div [class]="getFaceGrid(faceName)">
+      <p class="text-xs font-mono text-center mb-1">{{faceName}}</p>
+      <div 
+        class="grid gap-1 p-1 bg-gray-900 rounded-md w-24 h-24"
+        [style.grid-template-columns]="getGridTemplate(cubeSize())"
+        [style.grid-template-rows]="getGridTemplate(cubeSize())"
+      >
+          @for(row of cubeState()[faceName]; track $index; let r = $index) {
+              @for(color of row; track $index; let c = $index) {
+                  <button 
+                      (click)="setStickerColor(faceName, r, c)"
+                      [disabled]="isCenter(r, c)"
+                      [class]="'w-full h-full rounded ' + colorMap[color] + (isCenter(r, c) ? ' cursor-not-allowed opacity-80' : ' cursor-pointer hover:ring-2 hover:ring-offset-2 hover:ring-offset-gray-900 hover:ring-cyan-400')"
+                      [attr.aria-label]="'Sticker ' + faceName + ' at row ' + (r+1) + ' column ' + (c+1) + ' is color ' + color"
+                  >
+                  </button>
+              }
+          }
+      </div>
+    </div>
+  }
+</div>

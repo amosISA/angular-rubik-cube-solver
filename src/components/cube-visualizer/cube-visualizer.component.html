@@ -1,0 +1,25 @@
+
+<div 
+  #container
+  class="w-full h-full flex items-center justify-center cursor-grab active:cursor-grabbing cube-container"
+  (mousedown)="onMouseDown($event)"
+  (mousemove)="onMouseMove($event)"
+  (mouseup)="onMouseUp()"
+  (mouseleave)="onMouseLeave()"
+>
+  <div #cube class="cube relative">
+    @for (faceName of faces; track faceName) {
+      <div 
+        [style.transform]="getFaceTransform(faceName)"
+        class="face absolute grid bg-gray-900 rounded-lg"
+        [style.grid-template-columns]="getGridTemplate(cubeSize())"
+      >
+        @for(row of state()[faceName]; track $index) {
+          @for(color of row; track $index) {
+            <div [class]="'sticker rounded ' + colorMap[color]"></div>
+          }
+        }
+      </div>
+    }
+  </div>
+</div>
