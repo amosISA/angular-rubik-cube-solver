@@ -6,6 +6,8 @@
     "ng": "ng",
     "start": "ng serve",
     "build": "ng build",
+    "build:gh-pages": "ng build --base-href=/angular-rubik-cube-solver/",
+    "deploy": "npm run build:gh-pages && npx angular-cli-ghpages --dir=dist/angular-rubiks-cube-solver/browser",
     "watch": "ng build --watch --configuration development",
     "test": "ng test"
   },
